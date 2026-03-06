@@ -1,0 +1,159 @@
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-family: "Cairo", sans-serif;
+    background-color: #f8faf6;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    padding: 15px 0;
+}
+
+header img{
+    height: 140px;
+    width: 140px;
+}
+
+header ul{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 10px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+header ul a{
+    color: #89986D;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+a.s{
+    color: #89986D;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+header ul li a:hover{
+    color: #9CAB84;
+}
+/* ================= LOGIN FORM ================= */
+
+.login-container{
+    max-width: 400px;
+    margin: auto;
+    background-color: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    text-align: right;
+}
+
+.login-container h2{
+    text-align: center;
+    color: #89986D;
+    margin-bottom: 20px;
+}
+
+.login-container label{
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+}
+
+.login-container input{
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border: 1px solid #C5D89D;
+    border-radius: 8px;
+    font-family: "Cairo", sans-serif;
+    outline: none;
+    transition: 0.3s;
+}
+
+.login-container input:focus{
+    border-color: #89986D;
+    box-shadow: 0 0 5px #C5D89D;
+}
+
+.login-container button{
+    width: 100%;
+    padding: 12px;
+    background-color: #89986D;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-container button:hover{
+    background-color: #9CAB84;
+}
+/* ================= SECTION (BACKGROUND IMAGE) ================= */
+
+section{
+    position: relative;
+    margin: 30px;
+    padding: 40px;
+    border-radius: 15px;
+    overflow: hidden;
+    direction: rtl;
+    text-align: right;
+    background-image: url("bg.jpg"); /* غير اسم الصورة */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* طبقة شفافة فوق الصورة عشان الكلام يبقى واضح */
+section::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255,255,255,0.85);
+    z-index: 0;
+}
+
+/* يخلي المحتوى فوق الطبقة */
+section *{
+    position: relative;
+    z-index: 1;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    margin-top: auto;
+    text-align: center;
+    background-color: #89986D;
+    color: white;
+    padding: 20px;
+    font-size: 14px;
+}
+
+footer img{
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+}

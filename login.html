@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="STYLE.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>science-cario</title>
+</head>
+<body>
+    <header>
+        <a href="index.html"><img src="logo.png" alt="faculty's logo"></a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html" class="s">login</a></li>
+        </ul>
+        </header><hr/>
+ <section> <div class="login-container">  <input type="email" placeholder="ايميل الطالب">
+    <input type="password" placeholder="كلمة المرور">
+    <input type="submit" class="s" value="login"></div></section>
+<script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault(); // منع الصفحة من التحميل التلقائي
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        const response = await fetch('http://localhost:3000/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+
+        const result = await response.json();
+        alert(result.status); // هيظهر رسالة ترحيب لو البيانات صح
+    });
+</script>
+  <footer>
+        <h2 style="color: white;">كلية العلوم - جامعة القاهرة</h2>
+        <a href="https://www.facebook.com/sci.cu.edu.eg" target="_blank">
+   <i class="fa-brands fa-facebook-f"></i>
+</a>
+    </footer>
+</body>
+</html>
